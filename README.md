@@ -10,6 +10,10 @@ straight into the Emby plugins folder - no more copying files onto a NAS via FTP
 Plugin Import adds a dashboard page where you select one or more `.dll` files, see the DLLs that are already in
 the plugins folder, and restart Emby so the new plugins are loaded.
 
+<p align="center">
+  <img src="assets/plugin-import-preview.webp" alt="Plugin Import dashboard page" width="755">
+</p>
+
 ## Requirements
 
 - Emby Server **4.9** or newer (built against SDK 4.9.1.90, tested on 4.10.3.0 and 4.11.0.27 Beta)
