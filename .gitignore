@@ -7,3 +7,9 @@ obj/
 .vs/
 .vscode/
 *.user
+
+# Environment files (secrets)
+.env
+.env.*
+!.env.example
+!.env.template
