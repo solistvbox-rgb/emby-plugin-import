@@ -1,0 +1,126 @@
+<meta charset="utf-8">
+<div is="emby-scroller"
+     class="view flex flex-direction-column scrollFrameY flex-grow"
+     data-horizontal="false"
+     data-forcescrollbar="true"
+     data-centerfocus="true"
+     data-bindheader="true"
+     data-controller="__plugin/pluginimportconfig"
+     data-title="Plugin Import">
+
+  <div class="scrollSlider flex-grow flex-direction-column padded-left padded-left-page padded-right padded-top-page padded-bottom-page">
+
+    <style>
+      .pi-page {
+        --pi-h: var(--theme-primary-color-hue, 196);
+        --pi-s: var(--theme-primary-color-saturation, 100%);
+        --pi-l: var(--theme-primary-color-lightness, 43%);
+        --pi-accent: hsl(var(--pi-h), var(--pi-s), var(--pi-l));
+        --pi-accent-hover: hsl(var(--pi-h), var(--pi-s), calc(var(--pi-l) - 8%));
+        --pi-accent-soft: hsla(var(--pi-h), var(--pi-s), var(--pi-l), 0.12);
+        --pi-accent-border: hsla(var(--pi-h), var(--pi-s), var(--pi-l), 0.4);
+        --pi-accent-text: var(--theme-accent-text-color-darkbg, var(--theme-accent-text-color, #3fc1ff));
+      }
+      .pi-page * { box-sizing: border-box; }
+      .pi-hint {
+        background: var(--pi-accent-soft);
+        border: 1px solid var(--pi-accent-border);
+        border-radius: 6px;
+        padding: 0.9rem 1.1rem;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+      .pi-btn-row {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.25rem;
+      }
+      .pi-btn-row button {
+        min-width: 10rem;
+        padding: 0.6rem 1.1rem;
+        border: 1px solid var(--pi-accent);
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        color: #fff;
+        background: var(--pi-accent);
+      }
+      .pi-btn-row button:hover { background: var(--pi-accent-hover); border-color: var(--pi-accent-hover); }
+      .pi-btn-row button:disabled { opacity: 0.45; cursor: default; }
+      .pi-btn-row button.pi-secondary { background: transparent; color: var(--pi-accent-text); }
+      .pi-btn-row button.pi-secondary:hover { background: var(--pi-accent-soft); border-color: var(--pi-accent); }
+      .pi-msg {
+        margin-bottom: 1.25rem;
+        padding: 0.6rem 0.9rem;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        display: none;
+      }
+      .pi-msg.ok { display: block; background: rgba(34, 197, 94, 0.12); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.4); }
+      .pi-msg.err { display: block; background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+      .pi-msg.info { display: block; background: var(--pi-accent-soft); color: var(--pi-accent-text); border: 1px solid var(--pi-accent-border); }
+      .pi-list {
+        border: 1px solid rgba(128, 128, 128, 0.3);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .pi-row {
+        display: grid;
+        grid-template-columns: minmax(10rem, 1fr) 8rem 6rem 7rem;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.6rem 1.1rem;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+        font-size: 0.9rem;
+      }
+      .pi-row:last-child { border-bottom: none; }
+      .pi-row.pi-head {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        opacity: 0.6;
+        background: rgba(128, 128, 128, 0.08);
+      }
+      .pi-row-name { font-family: monospace; font-weight: 600; word-break: break-all; }
+      .pi-row-meta { opacity: 0.7; white-space: nowrap; }
+      .pi-right { text-align: right; }
+      @media (max-width: 40em) {
+        .pi-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+        .pi-row > :nth-child(3) { display: none; }
+      }
+      .pi-empty { padding: 1.1rem; opacity: 0.7; font-size: 0.9rem; }
+    </style>
+
+    <div class="pi-page readOnlyContent auto-center padded-top">
+      <div class="verticalSection">
+        <h1>Plugin Import</h1>
+
+        <div class="pi-hint">
+          Select one or more plugin <code>.dll</code> files. They are saved directly into the
+          Emby plugins folder (an existing file with the same name is overwritten).
+          Emby only loads new or updated plugins after a <strong>restart</strong>.
+        </div>
+
+        <input type="file" id="fileInput" accept=".dll" multiple style="display:none">
+
+        <div class="pi-btn-row">
+          <button type="button" id="btnImport">Import plugin…</button>
+          <button type="button" id="btnRestart" class="pi-secondary">Restart Emby</button>
+        </div>
+
+        <div class="pi-msg" id="msg"></div>
+
+        <h2>Files in the plugins folder</h2>
+        <div class="pi-list" id="fileList">
+          <div class="pi-empty">Loading…</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
